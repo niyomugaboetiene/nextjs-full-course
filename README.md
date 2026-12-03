@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SAFI LIEN ECOMERCE WEBSITE
 
-## Getting Started
+A secure, scalable website for an e-commerce platform built with Next.js, MongoDB Atlas, and Cloudinary.
+## Tech Stack
 
-First, run the development server:
+- **Framework**: Next.js 14 (App Router)
+- **Database**: Amazon DynamoDB (AWS SDK v3)
+- **Authentication**: NextAuth.js (Google OAuth + Credentials)
+- **Image Storage**: Cloudinary
+- **Validation**: Zod
+- **Language**: TypeScript
+
+## Features
+
+- 🔐 Secure authentication (Google OAuth + Email/Password)
+- 👥 Role-based access control (Customer/Admin)
+- 📦 Product management with variants
+- 🗂️ Category management
+- 🛒 Shopping cart
+- 📦 Order management
+- 💰 Manual payment (MTN/Airtel) with admin verification
+- ⭐ Product reviews
+- ❤️ Wishlist
+- ⚙️ Configurable settings
+- 📸 Image upload with Cloudinary
+
+## Prerequisites
+
+- Node.js 18+
+- AWS Account with DynamoDB access
+- Cloudinary account
+- Google Cloud Console (for OAuth)
+
+## DynamoDB Setup
+
+### 1. Create DynamoDB Table
+
+The application uses a single DynamoDB table with Global Secondary Indexes.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+# Set up environment variables first
+cp .env.example .env.local
+# Fill in AWS credentials and other variables
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+# Create the table
+npx ts-node scripts/create-dynamodb-table.ts
